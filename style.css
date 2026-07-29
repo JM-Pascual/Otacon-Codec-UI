@@ -1,0 +1,210 @@
+@font-face {
+  font-family: "codec-mono";
+  src: local("Courier New");
+}
+
+:root {
+  --frame-black: #0a0a0a;
+  --olive: #8b9478;
+  --olive-dark: #5f6852;
+  --olive-line: #2b2e22;
+  --dialogue-bg: #4d4f47;
+  --dialogue-text: #f0f0e8;
+  --photo-white: #fbfbf8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #1c1c1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "codec-mono", "Courier New", monospace;
+}
+
+.codec {
+  width: 900px;
+  background: var(--frame-black);
+  padding: 14px;
+  border-radius: 2px;
+}
+
+.codec__header {
+  background: var(--olive);
+  color: #1a1a1a;
+  text-align: center;
+  letter-spacing: 0.3em;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 20px 0;
+  border: 3px solid var(--olive-line);
+  border-bottom: none;
+}
+
+.codec__body {
+  display: flex;
+  background: var(--olive);
+  border: 3px solid var(--olive-line);
+  border-top: none;
+  border-bottom: none;
+}
+
+.codec__sidebar {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #1a1a1a;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 3px solid var(--olive-line);
+}
+
+.codec__photo {
+  flex: 1;
+  background: var(--olive);
+  height: 339px;
+  border: 3px solid var(--olive-line);
+  position: relative;
+}
+
+.codec__photo-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  border-top: 3px solid var(--olive-line);
+  border-bottom: 3px solid var(--olive-line);
+  background: var(--photo-white);
+}
+
+.codec__portrait-pane {
+  width: 305px;
+  border: 3px solid var(--olive-line);
+  border-right: none;
+  background: var(--olive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.codec__portrait-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.codec__right-strip {
+  width: 36px;
+  background: var(--olive);
+  border-left: 3px solid var(--olive-line);
+}
+
+.codec__portrait {
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  filter: drop-shadow(4px 6px 3px rgba(0, 0, 0, 0.55));
+}
+
+.codec__grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  background-image:
+    repeating-linear-gradient(to right, rgba(255,0,0,0.5) 0 1px, transparent 1px 100%);
+}
+.codec__grid-overlay.active { display: block; }
+
+.codec__footer-row {
+  display: flex;
+  background: var(--olive);
+  border-left: 3px solid var(--olive-line);
+  border-right: 3px solid var(--olive-line);
+}
+
+.codec__footer-spacer {
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.codec__footer-spacer:last-child {
+  border-left: 3px solid var(--olive-line);
+}
+
+.codec__footer {
+  flex: 1;
+  background: var(--dialogue-bg);
+  border: 3px solid var(--olive-line);
+  border-top: none;
+  color: var(--dialogue-text);
+  height: 157px;
+  padding: 16px 20px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.codec__cursor {
+  display: inline-block;
+  width: 9px;
+  height: 1em;
+  background: var(--dialogue-text);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: blink 0.8s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.codec__bottom-bar {
+  background: var(--olive);
+  border: 3px solid var(--olive-line);
+  border-top: none;
+  height: 53px;
+}
+
+.controls {
+  max-width: 900px;
+  margin: 16px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: system-ui, sans-serif;
+}
+
+.controls button {
+  background: var(--olive-dark);
+  color: #fff;
+  border: 1px solid var(--olive-line);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.controls button:hover { background: var(--olive); color: #111; }
+
+.controls input {
+  flex: 1;
+  min-width: 200px;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 4px;
+  border: 1px solid #444;
+}
+
+.controls .hint {
+  width: 100%;
+  color: #999;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+}

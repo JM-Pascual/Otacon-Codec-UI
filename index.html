@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Codec</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div>
+  <div class="codec">
+    <div class="codec__header">PHOTO VIEWER</div>
+    <div class="codec__body">
+      <div class="codec__sidebar">:SPRITE VER.221</div>
+      <div class="codec__photo">
+        <div class="codec__photo-band"></div>
+      </div>
+      <div class="codec__portrait-pane">
+        <div class="codec__portrait-frame">
+          <div class="codec__portrait" id="portrait"></div>
+          <div class="codec__grid-overlay" id="gridOverlay"></div>
+        </div>
+      </div>
+      <div class="codec__right-strip"></div>
+    </div>
+    <div class="codec__footer-row">
+      <div class="codec__footer-spacer"></div>
+      <div class="codec__footer" id="dialogue"><span id="dialogueText"></span><span class="codec__cursor"></span></div>
+      <div class="codec__footer-spacer"></div>
+    </div>
+    <div class="codec__bottom-bar"></div>
+  </div>
+
+  <div class="controls" id="controls">
+    <span class="hint">Poses:</span>
+  </div>
+  <div class="controls">
+    <input id="textInput" type="text" placeholder="so, any codec moments from you, Snake?">
+    <button id="sendBtn">Send</button>
+  </div>
+  <div class="controls">
+    <span class="hint">Press "g" to toggle the sprite-sheet calibration grid.</span>
+  </div>
+</div>
+
+<script src="sprites.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
